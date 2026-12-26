@@ -1,0 +1,75 @@
+/* Larger screens. Base styles, for phones, are in styles.css. */
+
+/* Short phones: show more sky, so the headline stays clear of the house. */
+@media (max-width: 47.99rem) and (max-height: 48rem) and (orientation: portrait) {
+  .hero__image img { object-position: 50% 12%; }
+  .hero__title { padding-top: calc(var(--head) + 1.5vh); font-size: clamp(2.1rem, 10vw, 2.6rem); }
+}
+@media (max-width: 24rem) {
+  .hero .button { padding-inline: 1.15rem; }
+  .hero__actions { column-gap: 1.1rem; }
+}
+
+@media (min-width: 48rem) {
+  .form { grid-template-columns: 1fr 1fr; }
+  .field--wide { grid-column: 1 / -1; }
+  .choices { display: flex; flex-wrap: wrap; column-gap: 2.2rem; }
+  .choices legend { float: left; width: 100%; }
+  .hero__sill { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; padding-block: 1.35rem; }
+  .hero__title { font-size: clamp(3rem, 4.6vw, 5.4rem); }
+  .strata { --strip: clamp(3rem, 7.4vh, 4.5rem); }
+  .day { display: grid; grid-template-columns: 5fr 7fr; align-content: start; }
+  .day h3 { grid-column: 1 / -1; font-size: clamp(1.7rem, 2.7vw, 2.5rem); }
+  .day p { grid-column: 2; padding-top: 0; }   /* below the strip, so a covered band shows only its name */
+  .footer { grid-template-columns: 1fr auto auto auto; align-items: baseline; column-gap: 2.5rem; }
+  .viewer__bar { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+/* Landscape tablets and phones: headline in the open sky on the right. */
+@media (min-width: 40rem) and (max-width: 63.99rem) and (orientation: landscape) {
+  .hero__title { justify-self: end; width: 37.5vw; padding: calc(var(--head) + 1vh) 1rem 0 0; font-size: clamp(1.9rem, 4.6vw, 3rem); }
+}
+
+@media (min-width: 64rem) {
+  :root { --head: 4.75rem; }
+  .menu-button { display: none; }
+  .nav, .header .langs { display: flex; }
+  .nav { gap: clamp(1.2rem, 2.3vw, 2.4rem); margin-left: auto; }
+  .langs { padding-left: clamp(0rem, 1.5vw, 2rem); }
+  .wordmark { font-size: 1.2rem; }
+
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; }
+
+  .hero__title { justify-self: end; width: 37.5vw; max-width: none; padding: calc(var(--head) + 5vh) var(--edge) 0 0; }
+
+  .villa__intro .display { grid-column: 1 / 11; }
+  .villa__intro .lead { grid-column: 7 / 13; margin-top: 2rem; }
+
+  .spread .plate { margin-inline: 0; }
+  .spread--garden .plate { grid-column: 1 / 9; margin-left: calc(var(--edge) * -1); }
+  .spread--garden .note { grid-column: 9 / 13; align-self: end; }
+  .spread--pool .note { grid-column: 1 / 5; align-self: start; }
+  .spread--pool .plate { grid-column: 6 / 13; margin-right: calc(var(--edge) * -1); order: 0; }
+
+  .nightfall__text { padding-top: 4.5rem; align-items: end; }
+  .nightfall__text .display { grid-column: 1 / 8; }
+  .nightfall__text p { grid-column: 9 / 13; }
+  .spread--terrace .plate { grid-column: 1 / 8; grid-row: 1; }
+  .spread--terrace .note { grid-column: 9 / 13; align-self: end; }
+
+  .days__intro .display { grid-column: 3 / 13; }
+
+  .puglia__intro .display { grid-column: 1 / 8; }
+  .puglia__intro .lead { grid-column: 9 / 13; align-self: end; }
+  .essay { columns: 3; column-gap: 3.5rem; }
+  .near > div { grid-column: span 6; }
+
+  .stays .display { grid-column: 1 / 8; }
+  .stays__text { grid-column: 8 / 13; padding-top: .6rem; }
+
+  .sale { display: grid; grid-template-columns: 1fr 1fr; }
+  .sale__text { align-content: end; padding: var(--space) var(--edge) calc(var(--space) * .6) clamp(2.5rem, 5vw, 6rem); }
+
+  .enquire__intro { grid-column: 1 / 5; }
+  .form { grid-column: 6 / 13; margin-top: .6rem; }
+}
